@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d0d1a;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* PIN Screen */
+        .pin-display {
+            font-size: 2rem;
+            letter-spacing: 10px;
+            margin: 20px 0;
+            height: 40px;
+            color: #ff477e;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .key {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            cursor: pointer;
+            aspect-ratio: 1;
+            transition: background 0.2s;
+        }
+
+        .key:active {
+            background: #ff477e;
+        }
+
+        /* Main Content */
+        h1 {
+            color: #ff477e;
+            margin-bottom: 10px;
+            font-size: 2.3rem;
+            animation: pulse 2s infinite;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        /* Photos Section */
+        .photo-gallery {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+        }
+
+        .polaroid {
+    Akki  background: white;
+            padding: 8px 8px 20px 8px;
+            width: 48%;
+            transform: rotate(-3deg);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+
+        .polaroid:nth-child(2) {
+            transform: rotate(5deg);
+        }
+
+      .polaroid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .polaroid p {
+            color: #333;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            font-weight: bold;
+    Shrey
+        /* Cake Cutting */
+        .cake-inst {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .cake-container {
+            cursor: pointer;
+            font-size: 5rem;
+            margin: 20px 0;
+            transition: transform 0.3s;
+        }
+
+        /* Letter Section */
+        .letter {
+            background: #fffdf6;
+            color: #2c3e50;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .next-btn {
+            background: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- SECTION 1: PIN LOCK -->
+        <div id="screen-pin" class="card">
+            <h2>🔒 A Surprise is Waiting</h2>
+            <p style="color: #aaa; font-size: 0.9rem; margin-top: 8px;">Enter the secret code to unlock your birthday surprise! 💖</p>
+            <p style="color: #666; font-size: 0.8rem; margin-top: 4px;">(Hint: Our Bday dates eg-25**)</p>
+            <div class="pin-display" id="pin-dots">••••</div>
+            <div class="keypad">
+                <button class="key" onclick="pressNum(1)">1</button>
+                <button class="key" onclick="pressNum(2)">2</button>
+                <button class="key" onclick="pressNum(3)">3</button>
+                <button class="key" onclick="pressNum(4)">4</button>
+                <button class="key" onclick="pressNum(5)">5</button>
+                <button class="key" onclick="pressNum(6)">6</button>
+                <button class="key" onclick="pressNum(7)">7</button>
+                <button class="key" onclick="pressNum(8)">8</button>
+                <button class="key" onclick="pressNum(9)">9</button>
+                <button class="key" onclick="clearPin()">❌</button>
+                <button class="key" onclick="pressNum(0)">0</button>
+                <button class="key" onclick="checkPin()">✨</button>
+            </div>
+        </div>
+
+        <!-- SECTION 2: WELCOME & PHOTOS -->
+        <div id="screen-photos" class="card hidden">
+            <h1>Happy Birthday, Akki! 👑</h1>
+            <p class="subtitle">"Today is all about celebrating someone truly special to my heart."</p>
+            
+            <div class="photo-gallery">
+                <!-- Replace these placeholder image URLs with her real photos -->
+                <div class="polaroid">
+                    <img src="file_0000000033007208ba09fa8a06abdf91.png" alt="Her Photo 1">
+                    <p>Brighter ✨</p>
+                </div>
+                <div class="polaroid">
+                    <img src="file_00000000ce9c72088eb20b8a5bbfa9aa.png" alt="Her Photo 2">
+                    <p>Always ❤️</p>
+                </div>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #ff477e; margin-bottom: 15px; font-style: italic;">
+                "In case I haven't told you lately, you make my world a whole lot brighter."
+            </p>
+
+            <!-- Spotify Embed (You can change this track URL to your special song) -->
+            <div style="margin: 20px 0;">
+                <iframe src="https://open.spotify.com/embed/track/1HNkqx9AhvYwUGv97cwSn9?utm_source=generator" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+
+            <button class="next-btn" onclick="nextScreen('screen-photos', 'screen-cake')">Next Surprise ➡️</button>
+        </div>
+
+        <!-- SECTION 3: CAKE CUTTING -->
+        <div id="screen-cake" class="card hidden">
+            <h2>🎂 Cut the Cake!</h2>
+            <p class="cake-inst">Tap/click on the cake below to slice it!</p>
+            
+            <div class="cake-container" id="cake-emoji" onclick="cutCake()">🎂</div>
+            <h3 id="cake-status" style="color: #ff477e;"></h3>
+
+            <button class="next-btn hidden" id="cake-next" onclick="nextScreen('screen-cake', 'screen-letter')">Read my letter 💌</button>
+        </div>
+
+        <!-- SECTION 4: LOVE LETTER -->
+        <div id="screen-letter" class="card hidden">
+            <h2>✍️ A Letter From My Heart</h2>
+            <div class="letter">
+                <p><strong>My Dearest,</strong></p><br>
+                <p>I don't say this enough, but I'm incredibly lucky to have you in my life. You make everything feel lighter, happier, and infinitely better—even on the toughest days.</p><br>
+                <p>On your special day, I just want you to know how deeply you are loved. I hope this year brings you all the magic and happiness you truly deserve.</p><br>
+                <p style="text-align: right;"><strong>Forever Yours, ❤️</strong></p>
+                <p style="text-align: right; font-weight: bold; color: #ff477e;">Gopaal</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // CONFIGURATION: Set your custom 4-digit password here
+        const CORRECT_PIN = "2517"; 
+        let currentPin = "";
+
+        function pressNum(num) {
+            if (currentPin.length < 4) {
+                currentPin += num;
+                document.getElementById("pin-dots").innerText = "*".repeat(currentPin.length);
+            }
+        }
+
+        function clearPin() {
+            currentPin = "";
+            document.getElementById("pin-dots").innerText = "••••";
+        }
+
+        function checkPin() {
+            if (currentPin === CORRECT_PIN) {
+                nextScreen('screen-pin', 'screen-photos');
+            } else {
+                alert("Incorrect PIN! Try entering our special year 😉");
+                clearPin();
+            }
+        }
+
+        function nextScreen(currentId, nextId) {
+            document.getElementById(currentId).classList.add('hidden');
+            document.getElementById(nextId).classList.remove('hidden');
+        }
+
+        function cutCake() {
+            const cake = document.getElementById("cake-emoji");
+            cake.style.transform = "scale(1.1)";
+            setTimeout(() => {
+                cake.innerText = "🍰✨🍰";
+                document.getElementById("cake-status").innerText = "Perfect Slice! 🥳";
+                document.getElementById("cake-next").classList.remove('hidden');
+            }, 200);
+        }
+    </script>
+</body>
+  </html>
